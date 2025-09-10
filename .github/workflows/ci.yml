@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-test:
+    runs-on: windows-latest
+    steps:
+      - name: リポジトリをチェックアウト
+        uses: actions/checkout@v4
+
+      - name: .NET をセットアップ
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: 依存関係を復元 (restore)
+        run: dotnet restore
+
+      - name: ビルド (Release, no-restore)
+        run: dotnet build --configuration Release --no-restore
+
+      - name: テスト & カバレッジ収集
+        run: dotnet test --configuration Release --no-build --collect:"XPlat Code Coverage" --logger trx --results-directory TestResults
+
+      - name: カバレッジ出力一覧表示 (失敗しても続行)
+        if: always()
+        run: |
+          echo "Coverage files:" && ls -R TestResults || true
+
+      - name: テスト結果をアーティファクトとしてアップロード
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults
+
+  # 将来的に: コードフォーマット検証や静的解析を別ジョブとして追加可能

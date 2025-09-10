@@ -1,0 +1,100 @@
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[bB]uild/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / ReSharper
+.idea/
+*.sln.iml
+
+# NUnit
+*.VisualState.xml
+TestResult.xml
+TestResults/
+
+# Coverage
+*.coverage
+*.coveragexml
+coverage/
+TestResults/*.trx
+
+# Logs
+*.log
+
+# Packages
+*.nupkg
+!src/**/packages.config
+**/packages/*
+!**/packages/build/
+
+# NuGet
+.nuget/
+.project.json
+
+# Auto-generated
+Generated/*
+*.g.cs
+*.AssemblyInfo.cs
+
+# OS
+[Tt]humbs.db
+[Dd]esktop.ini
+ehthumbs.db
+Icon?
+$RECYCLE.BIN/
+
+# Mac
+.DS_Store
+
+# Tooling caches
+*.psess
+*.vsp
+*.vspx
+*.sap
+*.cache
+
+# JetBrains Rider
+.idea/
+*.ipr
+*.iws
+
+# Other
+_ReSharper.Caches/
+*.sqlite
+local.settings.json
+
+# Dotnet artifacts
+*.deps.json
+*.runtimeconfig.json
+
+# Environment
+.env
+.env.*
+
+# Temporary
+*.tmp
+~$*
+
+# StyleCop / analyzers
+StyleCopReport.xml
+
+# Backup
+*.bak
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
