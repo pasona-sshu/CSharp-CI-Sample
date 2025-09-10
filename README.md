@@ -5,7 +5,8 @@ GitHub Actions と xUnit を用いた .NET (C#) プロジェクトのシンプ�
 ## 構成
 ```
 CSharp-CI-Sample.sln
-SampleLibrary/            # 本番コード (Calculator など)
+SampleConsoleApp/         # 本番アプリコード
+SampleLibrary/            # 本番ライブラリコード (Calculator など)
 SampleLibrary.Tests/      # xUnit テスト
 .github/workflows/ci.yml  # CI ワークフロー定義
 ```
